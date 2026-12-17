@@ -1,0 +1,47 @@
+[
+  {
+    "name": "P0",
+    "color": "B60205",
+    "description": "Essential MVP or release gate"
+  },
+  {
+    "name": "P1",
+    "color": "FBCA04",
+    "description": "Optional after stable P0"
+  },
+  {
+    "name": "backend",
+    "color": "1D76DB",
+    "description": "Backend implementation"
+  },
+  {
+    "name": "frontend",
+    "color": "5319E7",
+    "description": "Frontend implementation"
+  },
+  {
+    "name": "database",
+    "color": "006B75",
+    "description": "Database and migrations"
+  },
+  {
+    "name": "api",
+    "color": "0052CC",
+    "description": "API contract"
+  },
+  {
+    "name": "infrastructure",
+    "color": "C5DEF5",
+    "description": "Development infrastructure"
+  },
+  {
+    "name": "testing",
+    "color": "0E8A16",
+    "description": "Verification and tests"
+  },
+  {
+    "name": "security",
+    "color": "D93F0B",
+    "description": "Security review or controls"
+  }
+]

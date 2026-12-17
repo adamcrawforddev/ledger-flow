@@ -1,0 +1,849 @@
+[
+  {
+    "id": "FND-01",
+    "title": "Verify backend infrastructure and migration baseline",
+    "milestone": "M0",
+    "priority": "P0",
+    "dependencies": [],
+    "requirements": [
+      "NFR-005",
+      "NFR-006",
+      "NFR-007"
+    ],
+    "decisions": [
+      "ARC-001",
+      "ARC-002",
+      "ARC-014",
+      "TEST-001",
+      "TEST-007"
+    ],
+    "tests": [],
+    "acceptance": [
+      "Inspect existing Maven wrapper, Java, Spring Boot, Compose, Flyway and CI; document actual versions",
+      "Run real PostgreSQL migration smoke and Maven test/verify; configure explicit integration discovery if missing",
+      "Preserve existing CI and fail required integration checks if Docker unavailable",
+      "Confirm synthetic configuration, secret exclusion and useful diagnostics"
+    ],
+    "labels": [
+      "backend",
+      "database",
+      "infrastructure",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "FND-02",
+    "title": "Configure frontend application foundation",
+    "milestone": "M0",
+    "priority": "P0",
+    "dependencies": [
+      "FND-01"
+    ],
+    "requirements": [
+      "NFR-004",
+      "NFR-006"
+    ],
+    "decisions": [
+      "ARC-001",
+      "ARC-012",
+      "ARC-014",
+      "FE-001",
+      "FE-006",
+      "FE-007",
+      "FE-008",
+      "FE-009",
+      "FE-012",
+      "FE-013"
+    ],
+    "tests": [
+      "T-SB-01",
+      "T-SB-07"
+    ],
+    "acceptance": [
+      "Reuse installed Vite React TS MUI dependencies; shared light theme per design-system.md",
+      "Establish feature boundaries, routing skeleton, providers, TanStack Query and i18n en-GB/en-US/de-DE",
+      "Responsive accessible shell skeleton; explicit business route parameters without fake authentication",
+      "Configure lint, format, typecheck and same-origin development proxy; document commands",
+      "Do not force incompatible dependencies"
+    ],
+    "labels": [
+      "frontend",
+      "infrastructure"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "FND-03",
+    "title": "Establish frontend testing and Storybook CI",
+    "milestone": "M0",
+    "priority": "P0",
+    "dependencies": [
+      "FND-02"
+    ],
+    "requirements": [
+      "NFR-004",
+      "NFR-005",
+      "NFR-006"
+    ],
+    "decisions": [
+      "FE-004",
+      "FE-005",
+      "FE-013",
+      "TEST-006",
+      "TEST-007"
+    ],
+    "tests": [
+      "T-SB-01",
+      "T-SB-05",
+      "T-SB-07"
+    ],
+    "acceptance": [
+      "Separate DOM unit, Storybook Chromium and full-stack Playwright configuration; prove discovery with meaningful tests",
+      "Share production theme and providers; isolate story state; configure MSW for network stories",
+      "Replace generated examples only after real LedgerFlow component tests pass; check accessibility and representative viewports",
+      "CI runs lint/format/typecheck/unit/build/static Storybook/browser checks; publish failure artifacts",
+      "Review installed agent skills and generated AGENTS instructions before automatic use; record scanner uncertainty; no Proof",
+      "Preserve specific npm script approval and lockfile; verify clean install"
+    ],
+    "labels": [
+      "frontend",
+      "infrastructure",
+      "testing",
+      "security"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "FND-04",
+    "title": "Establish OpenAPI contract and shared API client",
+    "milestone": "M0",
+    "priority": "P0",
+    "dependencies": [
+      "FND-01",
+      "FND-02"
+    ],
+    "requirements": [
+      "NFR-003",
+      "NFR-007"
+    ],
+    "decisions": [
+      "ARC-011",
+      "ARC-012",
+      "FE-002",
+      "FE-003",
+      "API-001",
+      "API-008",
+      "TEST-007"
+    ],
+    "tests": [],
+    "acceptance": [
+      "Configure compatible Springdoc and Swagger UI; deterministic schema and generated read-only TypeScript types",
+      "Resolve TS6 generator incompatibility using compatible or isolated tooling only after review; no force or silent downgrade",
+      "Shared same-origin client handles cookies, CSRF, ProblemDetail, correlation ID and decimal strings",
+      "CI detects contract drift; document generation and representative contract checks",
+      "Do not invent endpoints or claim generated contracts until actual generation works"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "api",
+      "infrastructure"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-01",
+    "title": "Authentication and session security",
+    "milestone": "M1",
+    "priority": "P0",
+    "dependencies": [
+      "FND-03",
+      "FND-04"
+    ],
+    "requirements": [
+      "AUTH-001",
+      "AUTH-002",
+      "AUTH-003",
+      "NFR-001"
+    ],
+    "decisions": [
+      "ARC-003",
+      "ARC-011",
+      "DB-001",
+      "DB-003",
+      "API-001",
+      "API-002",
+      "API-008"
+    ],
+    "tests": [
+      "T-DB-01",
+      "T-E2E-01"
+    ],
+    "acceptance": [
+      "Implement user migration and normalized unique email, BCrypt and approved password limits",
+      "Register then explicit login; session rotation, logout, CSRF bootstrap and fresh token after auth changes",
+      "Protected endpoints and routes deny anonymous access; generic credentials error; no secrets in logs",
+      "Login/register UI with validation, accessible errors, session expiry and private cache clearing",
+      "Run API/security matrix in testing strategy section 9; test unsafe requests including login/logout"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-02",
+    "title": "Business onboarding, membership and tenant isolation",
+    "milestone": "M1",
+    "priority": "P0",
+    "dependencies": [
+      "SL-01"
+    ],
+    "requirements": [
+      "BUS-001",
+      "BUS-002",
+      "BUS-003",
+      "BUS-004",
+      "BUS-005",
+      "MEM-001",
+      "MEM-002",
+      "MEM-003",
+      "MEM-004",
+      "ACC-001",
+      "ACC-002",
+      "FIN-003"
+    ],
+    "decisions": [
+      "ARC-002",
+      "ARC-003",
+      "ARC-004",
+      "ARC-006",
+      "ARC-007",
+      "ARC-012",
+      "DB-001",
+      "DB-003",
+      "DB-004",
+      "API-003",
+      "API-004"
+    ],
+    "tests": [
+      "T-DB-01",
+      "T-DB-02",
+      "T-DB-03",
+      "T-DB-10",
+      "T-TXN-02",
+      "T-SB-05",
+      "T-E2E-01",
+      "T-E2E-04"
+    ],
+    "acceptance": [
+      "Atomically create business, OWNER membership and exact default chart including protected VAT account; rollback all on failure",
+      "Unique membership and account codes; owner-only access; nonmember 404 and unsupported role 403",
+      "Business list/create/switch/settings and profile locale persistence; base currency restriction including drafts once available",
+      "Tenant-scoped repositories and composite FKs; test cross-tenant IDs and denied writes",
+      "Cancel old requests and isolate cache on switch; test delayed response and reload"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-03",
+    "title": "Ledger, accounts and owner contributions",
+    "milestone": "M2",
+    "priority": "P0",
+    "dependencies": [
+      "SL-02"
+    ],
+    "requirements": [
+      "ACC-001",
+      "ACC-002",
+      "ACC-003",
+      "ACC-004",
+      "LED-001",
+      "LED-002",
+      "LED-003",
+      "LED-004",
+      "LED-005",
+      "LED-006",
+      "LED-007",
+      "LED-008",
+      "BAL-001",
+      "BAL-002",
+      "BAL-003",
+      "FIN-001",
+      "FIN-002",
+      "FIN-003",
+      "NFR-002"
+    ],
+    "decisions": [
+      "ARC-004",
+      "ARC-005",
+      "ARC-006",
+      "ARC-007",
+      "ARC-008",
+      "ARC-009",
+      "DB-001",
+      "DB-002",
+      "DB-004",
+      "DB-005",
+      "DB-007",
+      "DB-008",
+      "DB-011",
+      "API-004",
+      "API-006",
+      "API-007"
+    ],
+    "tests": [
+      "T-MON-01",
+      "T-MON-02",
+      "T-MON-08",
+      "T-LED-01",
+      "T-LED-02",
+      "T-LED-03",
+      "T-LED-04",
+      "T-DB-03",
+      "T-DB-04",
+      "T-DB-09",
+      "T-DB-11",
+      "T-DB-12",
+      "T-TXN-02",
+      "T-CON-05",
+      "T-CON-07",
+      "T-CON-08",
+      "T-IDEM-01",
+      "T-IDEM-02",
+      "T-IDEM-03",
+      "T-IDEM-04",
+      "T-IDEM-05",
+      "T-IDEM-07",
+      "T-IDEM-08",
+      "T-SB-02",
+      "T-SB-06",
+      "T-E2E-03"
+    ],
+    "acceptance": [
+      "Implement exact money/date policy and journal writer participating in outer transaction; reject invalid or unbalanced postings",
+      "Immutable journals and linked single reversals; stable source identity; no reversal of reversal",
+      "Account list/create/archive and ledger list/detail with bounded filters; protect system accounts and preserve history",
+      "Contribution posts Cash debit and Owner Equity credit; reverse atomically; durable semantic idempotency under business lock",
+      "Implement account/ledger/contribution UI and locale-safe money controls; balances derive from posted lines",
+      "Test rollback, concurrency, cross-tenant constraints and idempotency; no generic manual journal"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-04",
+    "title": "Customer management",
+    "milestone": "M3",
+    "priority": "P0",
+    "dependencies": [
+      "SL-02"
+    ],
+    "requirements": [
+      "CUS-001",
+      "CUS-002",
+      "CUS-003",
+      "CUS-004",
+      "CUS-005"
+    ],
+    "decisions": [
+      "ARC-003",
+      "ARC-004",
+      "ARC-007",
+      "ARC-011",
+      "DB-001",
+      "API-003",
+      "API-004"
+    ],
+    "tests": [
+      "T-DB-03",
+      "T-DB-06",
+      "T-CON-07",
+      "T-SB-05",
+      "T-E2E-02"
+    ],
+    "acceptance": [
+      "Business-scoped create/list/search/detail/update/archive; optional contact fields and duplicate names allowed",
+      "Archived customers read-only and unavailable for new invoices; no hard deletion",
+      "Customer selector and paginated UI; test tenant isolation and archive race when invoice slice exists",
+      "Billing snapshot integration completed in SL-05"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-05",
+    "title": "Invoice drafts, VAT, issuance and void",
+    "milestone": "M3",
+    "priority": "P0",
+    "dependencies": [
+      "SL-03",
+      "SL-04"
+    ],
+    "requirements": [
+      "FIN-003",
+      "CUS-003",
+      "CUS-005",
+      "INV-001",
+      "INV-002",
+      "INV-003",
+      "INV-004",
+      "INV-005",
+      "INV-006",
+      "INV-007",
+      "INV-008",
+      "VAT-001",
+      "VAT-002",
+      "VAT-003",
+      "VAT-004",
+      "VAT-005",
+      "VAT-006"
+    ],
+    "decisions": [
+      "ARC-004",
+      "ARC-005",
+      "ARC-006",
+      "ARC-007",
+      "ARC-009",
+      "DB-002",
+      "DB-006",
+      "DB-007",
+      "API-005"
+    ],
+    "tests": [
+      "T-MON-03",
+      "T-MON-04",
+      "T-MON-05",
+      "T-MON-06",
+      "T-MON-07",
+      "T-MON-08",
+      "T-INV-01",
+      "T-INV-02",
+      "T-DB-05",
+      "T-DB-06",
+      "T-DB-10",
+      "T-DB-12",
+      "T-TXN-02",
+      "T-CON-03",
+      "T-CON-06",
+      "T-CON-07",
+      "T-SB-03",
+      "T-E2E-02"
+    ],
+    "acceptance": [
+      "Draft CRUD with version and 1–100 lines; no draft posting; server totals authoritative",
+      "Round each net then VAT HALF_UP; zero default; reject zero-rounded net; snapshot billing and tax",
+      "Issue atomically assigns business-unique number and posts gross AR debit/net revenue and nonzero VAT credits",
+      "Issued financial fields immutable; eligible void reverses all lines once; repeat commands conflict",
+      "Invoice list/detail/editor with locale-safe preview, stale-version feedback and derived overdue; payment lifecycle completed in SL-06",
+      "Test concurrent issue/edit/archive and rollback; no PDF, email or tax compliance"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-06",
+    "title": "Record and reverse invoice payments",
+    "milestone": "M3",
+    "priority": "P0",
+    "dependencies": [
+      "SL-05"
+    ],
+    "requirements": [
+      "INV-006",
+      "INV-007",
+      "INV-008",
+      "VAT-004",
+      "PAY-001",
+      "PAY-002",
+      "PAY-003",
+      "PAY-004",
+      "PAY-005",
+      "PAY-006",
+      "PAY-007",
+      "PAY-008",
+      "PAY-009"
+    ],
+    "decisions": [
+      "ARC-006",
+      "ARC-007",
+      "ARC-008",
+      "ARC-009",
+      "DB-007",
+      "DB-008",
+      "API-006",
+      "API-007"
+    ],
+    "tests": [
+      "T-INV-01",
+      "T-INV-02",
+      "T-DB-07",
+      "T-TXN-01",
+      "T-CON-01",
+      "T-CON-02",
+      "T-CON-04",
+      "T-CON-05",
+      "T-IDEM-01",
+      "T-IDEM-02",
+      "T-IDEM-03",
+      "T-IDEM-04",
+      "T-IDEM-05",
+      "T-IDEM-06",
+      "T-IDEM-07",
+      "T-IDEM-08",
+      "T-SB-04",
+      "T-E2E-02",
+      "T-E2E-03",
+      "T-E2E-05"
+    ],
+    "acceptance": [
+      "Partial/full positive same-currency payments cannot exceed outstanding, including concurrent requests",
+      "Atomically post cash debit/AR credit and update invoice projection; no revenue/VAT duplication",
+      "Durable key replay before mutable state checks, after authorization; conflicting payload 409",
+      "Immutable history and single linked reversal restore outstanding; void only without effective payments",
+      "Payment dialog within invoice detail preserves retry key and disables pending submission; refresh server state after commit",
+      "Verify real concurrent payments, void race and rollback; no external payment processing"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-07",
+    "title": "Paid expenses, reversals and corrections",
+    "milestone": "M4",
+    "priority": "P0",
+    "dependencies": [
+      "SL-03"
+    ],
+    "requirements": [
+      "EXP-001",
+      "EXP-002",
+      "EXP-003",
+      "EXP-004",
+      "EXP-005",
+      "EXP-006"
+    ],
+    "decisions": [
+      "ARC-005",
+      "ARC-006",
+      "ARC-007",
+      "ARC-008",
+      "ARC-009",
+      "DB-007",
+      "DB-008",
+      "API-006",
+      "API-007"
+    ],
+    "tests": [
+      "T-DB-08",
+      "T-TXN-02",
+      "T-TXN-03",
+      "T-CON-05",
+      "T-CON-07",
+      "T-IDEM-01",
+      "T-IDEM-02",
+      "T-IDEM-03",
+      "T-IDEM-04",
+      "T-IDEM-05",
+      "T-IDEM-07",
+      "T-IDEM-08",
+      "T-SB-06",
+      "T-E2E-03",
+      "T-E2E-05"
+    ],
+    "acceptance": [
+      "Paid expense uses active tenant expense account; debit expense credit cash; negative cash allowed",
+      "List/filter/detail and immutable history; reverse once or atomically reverse and replace with linked records",
+      "Chronological date rules and durable idempotency for record/correct; rollback after reversal failure",
+      "Expense form and correction confirmation; pending/error/retry states and server-confirmed cache invalidation",
+      "Test archive race, tenant denial, duplicate submission and correction rollback"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-08",
+    "title": "Ledger-derived dashboard and reconciliation",
+    "milestone": "M4",
+    "priority": "P0",
+    "dependencies": [
+      "SL-06",
+      "SL-07"
+    ],
+    "requirements": [
+      "BAL-001",
+      "BAL-002",
+      "BAL-003",
+      "VAT-005",
+      "REP-001",
+      "REP-002",
+      "REP-003",
+      "REP-004",
+      "REP-005",
+      "REP-006",
+      "NFR-008"
+    ],
+    "decisions": [
+      "ARC-010",
+      "ARC-012",
+      "DB-011",
+      "API-009",
+      "FE-010"
+    ],
+    "tests": [
+      "T-REP-01",
+      "T-REP-02",
+      "T-REP-03",
+      "T-CON-09",
+      "T-SB-05",
+      "T-E2E-02",
+      "T-E2E-03"
+    ],
+    "acceptance": [
+      "Cash and AR as-of end date; revenue, expenses, profit and signed cash flows within inclusive period",
+      "Exclude VAT from revenue/profit and include in AR; contribution not revenue; no raw mixed currency totals",
+      "Consistent snapshot during posting; historical AR independent of current invoice state; bounded queries",
+      "Dashboard cards and aggregate income/expense chart, loading/empty/error and tenant switch; no fabricated time series",
+      "Reconcile approved zero-VAT and VAT fixtures and accounting equation"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "QA-01",
+    "title": "Full P0 regression and accessibility review",
+    "milestone": "M5",
+    "priority": "P0",
+    "dependencies": [
+      "SL-08"
+    ],
+    "requirements": [
+      "NFR-001",
+      "NFR-002",
+      "NFR-003",
+      "NFR-004",
+      "NFR-005",
+      "NFR-006",
+      "NFR-007",
+      "NFR-008"
+    ],
+    "decisions": [
+      "FE-004",
+      "FE-005",
+      "TEST-001",
+      "TEST-002",
+      "TEST-003",
+      "TEST-004",
+      "TEST-005",
+      "TEST-006",
+      "TEST-007"
+    ],
+    "tests": [
+      "T-E2E-01",
+      "T-E2E-02",
+      "T-E2E-03",
+      "T-E2E-04",
+      "T-E2E-05",
+      "T-SB-01",
+      "T-SB-02",
+      "T-SB-03",
+      "T-SB-04",
+      "T-SB-05",
+      "T-SB-06",
+      "T-SB-07"
+    ],
+    "acceptance": [
+      "Run all mandatory backend and frontend suites and full real-app Chromium journeys",
+      "Verify locale formatting, German input, currency independence, keyboard/focus and 320/768/1024/1440 layouts",
+      "Verify every business endpoint security matrix and financial rollback/concurrency/idempotency cases",
+      "Review coverage of critical branches and failure artifacts; fix regressions without weakening assertions",
+      "Record verified results and limitations; no arbitrary coverage target"
+    ],
+    "labels": [
+      "testing",
+      "security",
+      "frontend",
+      "backend"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-09",
+    "title": "Historical FX expenses",
+    "milestone": "M6",
+    "priority": "P1",
+    "dependencies": [
+      "QA-01"
+    ],
+    "requirements": [
+      "FX-001",
+      "FX-002",
+      "FX-003",
+      "FX-004",
+      "FX-005"
+    ],
+    "decisions": [
+      "ARC-013",
+      "DB-009",
+      "API-010",
+      "TEST-008"
+    ],
+    "tests": [
+      "T-SB-08"
+    ],
+    "acceptance": [
+      "Explicit immutable historical rate in base units per foreign unit; preserve original/base amount and provenance",
+      "Reject invalid/missing/future/wrong tenant rates and zero-rounded/overflow results",
+      "Post and reverse exact base amount; new rate cannot change history or dashboard",
+      "Rate management and expense selector UI; test FX matrix in section 13; no foreign invoices/payments"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SL-10",
+    "title": "Human-supervised AI expense categorisation",
+    "milestone": "M6",
+    "priority": "P1",
+    "dependencies": [
+      "QA-01"
+    ],
+    "requirements": [
+      "AI-001",
+      "AI-002",
+      "AI-003",
+      "AI-004",
+      "AI-005",
+      "AI-006",
+      "AI-007"
+    ],
+    "decisions": [
+      "ARC-013",
+      "DB-010",
+      "API-010",
+      "TEST-008"
+    ],
+    "tests": [
+      "T-SB-08"
+    ],
+    "acceptance": [
+      "Deterministic fake provider default; bounded configurable timeout and structured validation outside financial transaction",
+      "Only active tenant expense accounts allowed; persist provenance and revalidate on submit",
+      "Accept/override/dismiss/manual fallback; no posting from suggestion alone",
+      "Test malformed output, timeout, exception, injection and invalid categories; evaluate labelled synthetic data and report accuracy/invalid rate",
+      "No live provider required; no invented accuracy threshold"
+    ],
+    "labels": [
+      "backend",
+      "frontend",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "SEC-REVIEW",
+    "title": "Pre-release security review",
+    "milestone": "M7",
+    "priority": "P0",
+    "dependencies": [
+      "QA-01"
+    ],
+    "requirements": [
+      "NFR-001",
+      "NFR-002",
+      "NFR-006"
+    ],
+    "decisions": [
+      "ARC-003",
+      "ARC-006",
+      "ARC-007",
+      "ARC-008",
+      "TEST-005"
+    ],
+    "tests": [],
+    "acceptance": [
+      "Inspect NightFalcon hooks and compatibility before use; separate authorised synthetic workspace and reviewed commit",
+      "Review tenant auth, state transitions, atomicity, concurrency, idempotency, replay and dependencies",
+      "Manually validate findings, remediate genuine defects and rerun regression tests",
+      "If incompatible document blocker and perform manual review; mandatory security tests remain required"
+    ],
+    "labels": [
+      "security",
+      "testing"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  },
+  {
+    "id": "REL-01",
+    "title": "Freeze, demo smoke and rehearsal",
+    "milestone": "M7",
+    "priority": "P0",
+    "dependencies": [
+      "QA-01",
+      "SEC-REVIEW"
+    ],
+    "requirements": [
+      "NFR-005",
+      "NFR-006"
+    ],
+    "decisions": [
+      "ARC-014",
+      "TEST-007"
+    ],
+    "tests": [
+      "T-E2E-01",
+      "T-E2E-02",
+      "T-E2E-03",
+      "T-E2E-04",
+      "T-E2E-05"
+    ],
+    "acceptance": [
+      "Document reproducible local setup and synthetic demo; verify from clean environment",
+      "Run full regression on release candidate including any enabled P1 features; record commit and limitations",
+      "Freeze by 28 Dec and demo readiness by 31 Dec; defer extensions if behind",
+      "Rehearse design, debugging and AI-assisted coding; no unsupported production claims"
+    ],
+    "labels": [
+      "documentation",
+      "testing",
+      "infrastructure"
+    ],
+    "out_of_scope": "Implement only the approved slice; no unrelated features."
+  }
+]

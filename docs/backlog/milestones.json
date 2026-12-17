@@ -1,0 +1,42 @@
+[
+  {
+    "id": "M0",
+    "title": "Foundations",
+    "due_on": null
+  },
+  {
+    "id": "M1",
+    "title": "Identity and businesses",
+    "due_on": null
+  },
+  {
+    "id": "M2",
+    "title": "Accounting foundations",
+    "due_on": null
+  },
+  {
+    "id": "M3",
+    "title": "Sales",
+    "due_on": null
+  },
+  {
+    "id": "M4",
+    "title": "Expenses and reporting",
+    "due_on": null
+  },
+  {
+    "id": "M5",
+    "title": "P0 quality assurance",
+    "due_on": "2026-12-23"
+  },
+  {
+    "id": "M6",
+    "title": "Optional P1 extensions",
+    "due_on": null
+  },
+  {
+    "id": "M7",
+    "title": "Release readiness",
+    "due_on": "2026-12-31"
+  }
+]
