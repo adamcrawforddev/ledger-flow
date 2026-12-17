@@ -1,5 +1,7 @@
 # LedgerFlow
 
+See the [frontend setup and checks](frontend/README.md) for the FND-02 shell.
+
 ## Backend baseline (FND-01, 17 December 2026)
 
 Run from `backend` with JDK 25. On Windows use `.\mvnw.cmd test` for fast

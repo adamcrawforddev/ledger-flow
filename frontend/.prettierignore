@@ -1,0 +1,6 @@
+dist
+storybook-static
+package-lock.json
+# Generated Storybook examples and shim
+src/stories
+vitest.shims.d.ts

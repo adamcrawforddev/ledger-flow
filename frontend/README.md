@@ -1,75 +1,18 @@
-# React + TypeScript + Vite
+# LedgerFlow frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Use Node 24 (verified with 24.18.0). From this directory run `npm ci` on a fresh checkout, then `npm run dev`. Vite forwards relative `/api/v1` requests to http://localhost:8080 unchanged. The shell makes no API calls.
 
-Currently, two official plugins are available:
+Open `/` for the entry page or `/b/00000000-0000-4000-8000-000000000001/dashboard` to inspect navigation. The path only selects a layout. No session, membership check, business data or commands exist here. Language defaults to en-GB and lasts until reload. Profile persistence and route guards belong to later slices.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Boundaries
 
-## React Compiler
+- `src/app` composes providers, routing and navigation.
+- Add each feature under `src/features/<feature>` with its own routes, forms, components and query hooks. Verify access before rendering protected content and scope query keys by business and filters.
+- `src/shared` holds independent theme and locale utilities. Keep shared code independent of features.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local checks
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build`. Use `npm run format` to apply Prettier.
+- `npm run test -- --run` runs jsdom tests separately.
+- `npm run storybook` opens the component explorer. Inspect Application/AppShell at 320, 768, 1024 and 1440 px. Check Escape, Tab, Enter and focus after navigation.
+- With Playwright Chromium available, run `npx storybook tools test run --changed`, `npx storybook tools test run`, `npx vitest --project storybook run` and `npm run build-storybook`.
