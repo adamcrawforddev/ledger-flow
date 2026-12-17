@@ -92,3 +92,21 @@ Decided to run PostgreSQL in Docker while running Spring Boot and React natively
 - Configured test and JaCoCo coverage report uploads.
 - Applied least-privilege workflow permissions.
 - Verified sensitive files and generated artifacts are excluded from Git.
+
+### 12:00 - Backend CI configuration
+
+- Configured **GitHub Actions** for automated backend builds and testing.
+- Configured Java 25 (Temurin) and Maven dependency caching.
+- Restricted workflow triggers to relevant backend changes.
+- Configured automated test and JaCoCo coverage report uploads.
+- Applied least-privilege workflow permissions.
+- Verified credentials, debug logs and build artifacts are excluded from Git.
+
+### 12:02 — Continuous integration verification
+
+- Committed and pushed initial backend infrastructure.
+- Verified automatic CI execution on push to main (57s).
+- Verified manual workflow execution (47s).
+- Confirmed successful builds and tests on a remote Linux runner.
+- Established reproducible backend builds independent of the local
+  development environment.
