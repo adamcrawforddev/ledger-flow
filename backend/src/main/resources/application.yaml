@@ -14,3 +14,6 @@ spring:
 
   flyway:
     enabled: true
+
+# Keep Boot's temporary security password out of logs and test reports.
+logging.level.org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration: ERROR

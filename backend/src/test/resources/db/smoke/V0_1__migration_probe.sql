@@ -1,0 +1,2 @@
+CREATE TABLE migration_probe (id uuid PRIMARY KEY);
+INSERT INTO migration_probe (id) VALUES ('00000000-0000-0000-0000-000000000001');

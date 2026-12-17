@@ -110,3 +110,15 @@ Decided to run PostgreSQL in Docker while running Spring Boot and React natively
 - Confirmed successful builds and tests on a remote Linux runner.
 - Established reproducible backend builds independent of the local
   development environment.
+  
+### 14:20 — FND-01: Backend infrastructure verification
+
+- Separated unit and integration testing using Maven Surefire and Failsafe, with mandatory test discovery.
+- Implemented a Flyway migration smoke test against real PostgreSQL 17, verifying migration execution, validation and repeatability.
+- Added regression tests for database configuration and external credential management.
+- Extended GitHub Actions to collect both unit and integration test reports.
+- Prevented generated security passwords from appearing in logs and test reports.
+- Documented verified dependency versions and development instructions in README.md.
+- Reviewed AI-generated implementation against the approved architecture and acceptance criteria.
+- Successfully completed local Maven verification with all tests passing and no skipped tests.
+- Approved implementation for commit, pending remote CI verification and issue closure.
