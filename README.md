@@ -27,7 +27,7 @@ credentials. Compose binds PostgreSQL to loopback and retains its volume.
 | Database | Compose and Testcontainers use `postgres:17` (17.12 observed in tests), JDBC 42.7.14 |
 | Schema | Flyway 12.11.0, Hibernate 7.4.15.Final with validation enabled |
 | Tests | JUnit Jupiter 6.1.3, Testcontainers 2.0.5, Surefire and Failsafe 3.6.1, JaCoCo 0.8.14 |
-| Backend CI | ubuntu-latest, Temurin 25, checkout/setup-java/upload-artifact v4, `./mvnw --batch-mode clean verify` |
+| Backend CI | ubuntu-latest, Temurin 25, actions/checkout@v7, actions/setup-java@v6, actions/upload-artifact@v7 (Node.js 24), `./mvnw --batch-mode clean verify` |
 
 The migration smoke test adds a test-only SQL probe alongside the default
 Flyway location. No production migrations or mapped entities exist yet.

@@ -122,3 +122,10 @@ Decided to run PostgreSQL in Docker while running Spring Boot and React natively
 - Reviewed AI-generated implementation against the approved architecture and acceptance criteria.
 - Successfully completed local Maven verification with all tests passing and no skipped tests.
 - Approved implementation for commit, pending remote CI verification and issue closure.
+
+### FND-01 — Backend CI action upgrades
+
+- Backend CI run [50074399073](https://github.com/adamcrawforddev/ledger-flow/actions/runs/50074399073) passed with deprecation warnings for three v4 actions.
+- Verified the latest stable GitHub releases and their Node.js 24 runtime declarations in action.yml for [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-java v6.3.0](https://github.com/actions/setup-java/releases/tag/v6.3.0) and [upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2).
+- Updated the workflow to the corresponding major tags and refreshed README.md. Compared the workflow with HEAD after normalizing the four action references. Permissions, triggers, Maven cache configuration, verification command and both artifact uploads remain unchanged.
+- Remote verification of the upgraded actions is pending review and push.
