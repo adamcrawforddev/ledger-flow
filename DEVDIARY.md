@@ -1,0 +1,94 @@
+# Development Diary
+
+## 17/12/2026
+
+### Development environment
+- Installed and configured WSL2.
+- Installed Docker Desktop and verified container execution.
+- Verified Java 25, Node.js, npm and Git installations.
+
+### Repository
+- Initialised Git repository and configured GitHub remote.
+- Created development diary to track changes and technical decisions.
+- Adopted a monorepo structure for the backend, frontend and infrastructure.
+
+### 11:25 — Spring Boot initialisation
+
+Selected Spring Boot 4.2.0, Java 25 LTS and Maven. Maven was chosen due to previous experience and its established use in enterprise Java development.
+
+#### Dependencies
+
+- **Spring Web** — REST APIs, HTTP request handling and JSON responses.
+- **Spring Data JPA** — Database persistence, entity relationships and repository abstractions through Hibernate.
+- **PostgreSQL Driver** — JDBC connectivity between Spring Boot and PostgreSQL.
+- **Validation** — Annotation-based validation of incoming requests.
+- **Flyway Migration** — Version-controlled database schema migrations.
+- **Spring Boot Actuator** — Application health checks, metrics and monitoring.
+- **Spring Security** — Authentication, authorisation and endpoint protection.
+- **Testcontainers** — Integration testing against real PostgreSQL instances using Docker.
+
+### 11:35 — Testing and Maven configuration
+
+Established testing and security as foundational requirements rather than introducing them later in development.
+
+- **JUnit Jupiter** — Writing and executing automated tests.
+- **Mockito** — Mocking dependencies to test business logic in isolation.
+- **AssertJ** — Readable, fluent test assertions.
+- **MockMvc** — Testing REST endpoints without starting an HTTP server.
+- **Spring Security Test** — Testing authentication, authorisation and access restrictions.
+- **ArchUnit** — Enforcing architectural boundaries through automated tests.
+- **JaCoCo** — Measuring test coverage during the Maven verify phase.
+
+Retained Spring Boot's generated testing starters to avoid duplicating transitive dependencies.
+
+Verified dependency resolution using `mvnw.cmd dependency:tree`, which completed successfully.
+
+### Docker and database configuration
+
+Decided to run PostgreSQL in Docker while running Spring Boot and React natively during development. This simplifies debugging and avoids rebuilding application containers after every code change.
+
+- **Docker Compose** — Defines reproducible development infrastructure in `compose.yaml`.
+- **PostgreSQL 17** — Selected a specific major version rather than using the latest image tag.
+- **Named volume** — Preserves database contents independently of the container lifecycle.
+- **Port mapping** — Exposes PostgreSQL on localhost:5432 without exposing it to the wider network.
+- **Health check** — Verifies that PostgreSQL is accepting connections.
+- **Environment variables** — Separates database credentials from committed configuration.
+
+### Source control configuration
+
+- **Root .gitignore** — Excludes generated build artefacts, dependencies, test reports, IDE configurations and local secrets across the monorepo.
+- **Nested .gitignore files** — Retained for module-specific exclusions.
+- **.env** — Stores local environment variables and database credentials outside source control.
+- **.env.example** — Permitted in source control to document required environment variables.
+
+### 11:45 — Automated testing verification
+
+- Successfully executed the initial integration test using JUnit.
+- Verified Testcontainers can create isolated PostgreSQL instances.
+- Confirmed automatic test container lifecycle management through Ryuk.
+- Verified Maven packaging and JaCoCo report generation.
+- Identified inconsistent PostgreSQL versions between development
+  and testing environments.
+- Maven verify completed successfully with no test failures.
+
+### 11:51 — Testing infrastructure refinement
+
+- Standardised development and testing on PostgreSQL 17,
+  resolving Flyway version compatibility warnings.
+- Configured Maven Dependency Plugin to resolve dependency paths.
+- Configured Mockito as an explicit Java agent through Surefire.
+- Preserved JaCoCo instrumentation through late argLine evaluation.
+- Inspected Maven debug logs to verify both agents were attached.
+- Confirmed removal of dynamic agent attachment warnings.
+- Successfully completed a clean Maven build with all tests passing.
+
+### 11:56 - Backend continuous integration configuration
+
+- Created a dedicated GitHub Actions workflow for the backend.
+- Configured automatic builds on relevant pushes and pull requests.
+- Configured Java 25 (Temurin) and Maven dependency caching.
+- Configured automated compilation, testing and packaging.
+- Utilised Testcontainers for isolated PostgreSQL integration tests.
+- Configured test and JaCoCo coverage report uploads.
+- Applied least-privilege workflow permissions.
+- Verified sensitive files and generated artifacts are excluded from Git.

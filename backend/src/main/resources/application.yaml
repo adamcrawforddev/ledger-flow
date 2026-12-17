@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: ledgerflow
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledgerflow
+    username: ledgerflow
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
